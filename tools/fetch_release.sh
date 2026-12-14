@@ -18,7 +18,7 @@ if [ -n "${ONLY:-}" ]; then
 else
   gh release download "$TAG" --dir "$TMP"
 fi
-# asset names: <prefix>_runs.zip / _results.zip / _logs.zip (prefix "retrain" or "sweep_<name>"), and <run>.pt
+# asset names: <prefix>_runs.zip / _results.zip (prefix "retrain" or "sweep_<name>"), <run>.pt, and optionally _logs.zip
 one() { local f=("$TMP"/*_"$1".zip); [ -f "${f[0]}" ] || { echo "no *_$1.zip in release $TAG"; exit 1; }; echo "${f[0]}"; }
 mkdir -p "$TMP/unpacked" "$DEST"
 unzip -qo "$(one runs)" -d "$TMP/unpacked"   # holds runs/<run>/...
@@ -26,5 +26,6 @@ cp -a "$TMP/unpacked/runs/." "$DEST/"
 for f in "$TMP"/*.pt; do [ -e "$f" ] || continue; r=$(basename "$f" .pt); mkdir -p "$DEST/$r"; mv "$f" "$DEST/$r/model.pt"; done
 mkdir -p "results/$TAG"
 unzip -qo "$(one results)" -d "results/$TAG"
-unzip -qo "$(one logs)" -d "results/$TAG"
+logs=("$TMP"/*_logs.zip)  # the published releases have no log archive; newer ones from hpc/release.sh do
+if [ -f "${logs[0]}" ]; then unzip -qo "${logs[0]}" -d "results/$TAG"; fi
 echo "$DEST/: $(ls "$DEST" | wc -l) runs; report: results/$TAG/report.md"
