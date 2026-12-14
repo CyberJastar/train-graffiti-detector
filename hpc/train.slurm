@@ -2,10 +2,10 @@
 # One experiment, one seed per array task. From the project root:
 #
 #   sbatch --array=0-2 hpc/train.slurm crop768 1 2 3       # seeds 1, 2, 3 of experiments/crop768.py
-#   sbatch --array=0-2 hpc/train.slurm graffiti_v2 42 1 2
+#   sbatch --array=0-2 hpc/train.slurm graffiti_v2 124 128 171
 #
 # Array index i trains the i-th seed listed. Runs already in runs/ are skipped, so resubmitting after a timeout
-# just continues. Before the first job, once on the login node (needs HF_TOKEN for the private dataset):
+# just continues. Before the first job, once on the login node:
 #   uv sync && uv run python -m graffiti fetch-data && uv run python -m graffiti prepare
 # (a job that uses "syn" also generates build/synthetic once; submit one seed first, or run `prepare` + one seed).
 #

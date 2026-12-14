@@ -45,8 +45,7 @@ uv sync          # creates .venv with the pinned versions and installs the graff
 
 Then open `main.ipynb`, select the `.venv` kernel, and run the cells from top to bottom.
 
-- **The dataset** is downloaded in the first section, from Hugging Face. If the dataset is private, log in once with a
-  token that has read access (`uv run hf auth login`, or set `HF_TOKEN`).
+- **The dataset** is downloaded in the first section, from Hugging Face. No login is needed.
 - **Training takes days on one GPU.** There are 91 runs in total. On an RTX 4090, a ResNet-34 graffiti model takes
   about 10–15 minutes per seed, a car model about 35 minutes, and a ConvNeXt-Base model several times longer.
 - **It's safe to stop and restart.** Seeds already saved in `runs/` are skipped. Before skipping one, the code checks
