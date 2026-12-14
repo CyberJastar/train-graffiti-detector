@@ -1,0 +1,39 @@
+# environment / editors
+.venv/
+.venv-*/
+.claude/
+.idea/
+.vscode/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+
+# data: datasets/ lives on Hugging Face (`python -m graffiti fetch-data`); build/ is rebuilt by `prepare`
+datasets/
+build/
+
+# outputs: figures and study results are regenerated, or published as GitHub releases
+figures/
+results/
+*.zip
+
+# runs: keep each run's small result files (config, metrics, history, CSVs, scored snapshot summary/per_frame);
+# weights ship in releases
+runs/*/model.pt
+runs/*/worst/
+runs/*/contact/**/*.png
+runs/*/contact/**/*.jpg
+
+# working files
+scratch/
+car_review.ipynb
+hpc/logs/*
+!hpc/logs/.gitkeep
+
+# superseded runs (seeds 42/1/2), kept locally for reference
+runs-archive/
+# runs copied back from the cluster (hpc/sweep.slurm); the release / results/sweep reports are the record
+runs-hpc/
+
+notes/
